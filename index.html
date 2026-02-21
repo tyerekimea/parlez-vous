@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Parlez-Vous — Learn French</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+    <!-- Start Screen -->
+    <div id="screen-start" class="screen active">
+      <div class="start-content">
+        <h1 class="game-title">Parlez-Vous</h1>
+        <p class="subtitle">Learn French, one word at a time</p>
+        <div class="level-badges">
+          <span class="badge">Mots</span>
+          <span class="badge">Phrases</span>
+          <span class="badge">Expressions</span>
+          <span class="badge">Dialogues</span>
+          <span class="badge">Conversations</span>
+        </div>
+        <button id="btn-start" class="btn btn-primary">Commencer</button>
+      </div>
+    </div>
+
+    <!-- Game Screen -->
+    <div id="screen-game" class="screen">
+      <header class="game-header">
+        <div class="header-left">
+          <span id="level-label" class="level-label">Level 1</span>
+          <span id="level-name" class="level-name">Mots Simples</span>
+        </div>
+        <div class="header-right">
+          <span id="score-display" class="score">0</span>
+          <span id="streak-display" class="streak" hidden>🔥 0</span>
+        </div>
+      </header>
+
+      <div class="progress-bar-container">
+        <div id="progress-bar" class="progress-bar"></div>
+      </div>
+
+      <main class="game-main">
+        <div class="question-card">
+          <p class="instruction">What does this mean?</p>
+          <div class="french-word-container">
+            <h2 id="french-text" class="french-text"></h2>
+            <button id="btn-speak" class="btn-speak" title="Listen to pronunciation">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+              </svg>
+            </button>
+          </div>
+          <p id="phonetic" class="phonetic"></p>
+        </div>
+
+        <div id="options-container" class="options-container">
+          <!-- Options injected by JS -->
+        </div>
+
+        <div id="feedback" class="feedback" hidden>
+          <p id="feedback-text"></p>
+        </div>
+
+        <button id="btn-next" class="btn btn-secondary" hidden>Next</button>
+      </main>
+
+      <div id="level-up-overlay" class="level-up-overlay" hidden>
+        <div class="level-up-card">
+          <h2 id="level-up-title">Level Up!</h2>
+          <p id="level-up-desc"></p>
+          <button id="btn-level-continue" class="btn btn-primary">Continue</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Results Screen -->
+    <div id="screen-results" class="screen">
+      <div class="results-content">
+        <h1>Magnifique!</h1>
+        <p id="results-summary"></p>
+        <div id="results-stats" class="results-stats"></div>
+        <button id="btn-restart" class="btn btn-primary">Play Again</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
